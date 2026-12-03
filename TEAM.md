@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): DangNhatHuy
+- Lớp: `L3B`
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): thư mục bài lab này
+- Task nhóm chọn: xếp lịch có ràng buộc (một phòng, giờ nguyên)
 
 ## Thành viên
 
@@ -23,7 +23,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
+|   1 | Đặng Nhật Huy | 2A202603822 | Environment, Verifier, Dataset và README |
 |   2 |           |      |     |
 |   3 |           |      |     |
 
@@ -31,16 +31,13 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
 
-## HoVaTen-MSSV
+## DangNhatHuy-2A202603822
 
 ### Phần việc phụ trách
-
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Cả hai phần: `env.py`, `verifier.py`, `test_exploit.py` (phần 1) và `generate.py`, `data/` (phần 2). README bài làm: `README.md`.
 
 ### Đóng góp cụ thể
-
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+Task xếp lịch có ràng buộc; verifier kiểm định dạng, đủ việc, giờ nguyên, trong giờ mở cửa, không trùng giờ, thứ tự trước sau, hạn chót. Ca thử lừa: 7 câu trả lời, 2 ca lọt trước khi vá (chữ thừa sau JSON, JSON lồng nhau), 0 ca lọt sau khi vá bằng cách bắt cả câu trả lời là một JSON. Dataset: 200 lượt sinh, 33 PASS, 31 giữ, 2 trùng, 167 loại, với model `qwen2.5:0.5b` ở cấu hình dễ (2 việc, không hạn chót). Cấu hình khó hơn gần như 0 PASS, ghi trong README.md. Có dùng Claude Code để viết và chạy code.
 
 ### Bằng chứng
-
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+Các file trong thư mục này; `data/summary.json`; lệnh: `python generate.py --tasks 50 --k 4 --n-tasks 2 --slack 3 --deadlines 0 --out data`; `python test_exploit.py`.
