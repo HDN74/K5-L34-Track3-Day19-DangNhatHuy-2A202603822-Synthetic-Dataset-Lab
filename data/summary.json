@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:0.5b",
+  "tasks": 50,
+  "k": 4,
+  "n_tasks": 2,
+  "slack": 3,
+  "deadlines": 0,
+  "temperature": 0.8,
+  "out": "data",
+  "runs": 200,
+  "passed": 33,
+  "kept": 31,
+  "duplicates": 2,
+  "rejected": 167,
+  "tasks_with_pass": 21,
+  "tasks_mixed": 21
+}
